@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Share Your Reflection — 10 Days, 10 Lessons</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0E1117;
+    color: #F0EDE6;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: #111318;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 56px 48px 48px;
+    max-width: 600px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='g' x='0' y='0' width='80' height='80' patternUnits='userSpaceOnUse'%3E%3Cpolygon points='40,2 78,22 78,58 40,78 2,58 2,22' fill='none' stroke='%23C9A84C' stroke-width='0.8'/%3E%3Cpolygon points='40,14 66,28 66,52 40,66 14,52 14,28' fill='none' stroke='%23C9A84C' stroke-width='0.5'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  .corner { position: absolute; width: 44px; height: 44px; opacity: 0.28; }
+  .corner-tl { top: 0; left: 0;  border-right: 1px solid #C9A84C; border-bottom: 1px solid #C9A84C; }
+  .corner-tr { top: 0; right: 0; border-left:  1px solid #C9A84C; border-bottom: 1px solid #C9A84C; }
+  .corner-bl { bottom: 0; left: 0;  border-right: 1px solid #C9A84C; border-top: 1px solid #C9A84C; }
+  .corner-br { bottom: 0; right: 0; border-left:  1px solid #C9A84C; border-top: 1px solid #C9A84C; }
+
+  .inner { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+    margin: 0 auto 28px;
+  }
+
+  h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #F0EDE6;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #9E9A92;
+    text-align: center;
+    max-width: 440px;
+    margin: 0 auto 36px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  input, textarea, select {
+    display: block;
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 3px;
+    color: #F0EDE6;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-family: Georgia, serif;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: rgba(201,168,76,0.55);
+  }
+
+  input::placeholder, textarea::placeholder { color: #3A3830; }
+
+  textarea { resize: vertical; min-height: 120px; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  select option { background: #111318; color: #F0EDE6; }
+
+  .ayah-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-left: 2px solid #C9A84C;
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: none;
+  }
+
+  .ayah-box p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #C8C4BB;
+    font-style: italic;
+  }
+
+  .ayah-box span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #C9A84C;
+    margin-top: 6px;
+    font-style: normal;
+    opacity: 0.7;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: #C9A84C;
+    color: #0E1117;
+    border: none;
+    border-radius: 3px;
+    padding: 14px 24px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+
+  .submit-btn:hover { opacity: 0.88; }
+  .submit-btn:disabled { opacity: 0.35; cursor: default; }
+
+  .success {
+    display: none;
+    text-align: center;
+    padding: 32px 16px;
+  }
+
+  .success .arabic {
+    font-size: 28px;
+    color: #F0EDE6;
+    margin-bottom: 8px;
+    direction: rtl;
+  }
+
+  .success .transliteration {
+    font-size: 14px;
+    color: #C9A84C;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .success p { font-size: 13px; color: #9E9A92; line-height: 1.7; }
+
+  .char-count {
+    font-size: 10px;
+    color: #4A4840;
+    text-align: right;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .footer p { font-size: 11px; color: #3A3830; letter-spacing: 1px; margin-bottom: 4px; }
+  .footer small { font-size: 10px; color: #2A2820; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="inner">
+    <span class="eyebrow">10 Best Days &middot; 10 Lessons from the Qur&rsquo;an</span>
+    <div class="divider"></div>
+
+    <h1>What did the Qur&rsquo;an<br/>teach you today?</h1>
+    <p class="subtitle">
+      Open The Clear Qur&rsquo;an. Read for 10 minutes.<br/>
+      Share one lesson that moved you &mdash; a verse, a thought, a realization.<br/>
+      We&rsquo;ll share the community&rsquo;s reflections throughout these blessed days.
+    </p>
+
+    <form id="reflection-form">
+
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input
+          type="text"
+          id="name"
+          name="entry.592856770"
+          placeholder="e.g. Fatima A."
+          autocomplete="name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="day">Which Day?</label>
+        <select id="day" name="entry.1343411792" required onchange="updateAyah(this.value)">
+          <option value="" disabled selected>Select a day &rarr;</option>
+          <option value="1">Day 1 &mdash; Gratitude</option>
+          <option value="2">Day 2 &mdash; Repentance</option>
+          <option value="3">Day 3 &mdash; Sacrifice</option>
+          <option value="4">Day 4 &mdash; Remembrance</option>
+          <option value="5">Day 5 &mdash; Trust in Allah</option>
+          <option value="6">Day 6 &mdash; Patience</option>
+          <option value="7">Day 7 &mdash; Unity</option>
+          <option value="8">Day 8 &mdash; Sincerity</option>
+          <option value="9">Day 9 &mdash; Du&lsquo;a / Arafah</option>
+          <option value="10">Day 10 &mdash; Submission / Eid</option>
+        </select>
+      </div>
+
+      <div class="ayah-box" id="ayah-preview">
+        <p id="ayah-text"></p>
+        <span id="ayah-ref"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="reflection">Your Reflection</label>
+        <textarea
+          id="reflection"
+          name="entry.1633940"
+          required
+          maxlength="600"
+          placeholder="Share an ayah, a thought, or a lesson from The Clear Qur'an that spoke to you today..."
+          oninput="updateCount(this)"
+        ></textarea>
+        <div class="char-count"><span id="count">0</span> / 600</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        Share My Reflection
+      </button>
+    </form>
+
+    <div class="success" id="success-msg">
+      <div class="arabic">جزاك الله خيرًا</div>
+      <div class="transliteration">Jazakallahu Khayran</div>
+      <p>
+        Your reflection has been received.<br/>
+        May Allah accept your ibadah during these blessed days<br/>
+        and allow your words to benefit the community.
+      </p>
+    </div>
+
+    <div class="footer">
+      <p>furqaanproject.ca &middot; Al-Furqaan Foundation Canada</p>
+      <small>The Clear Qur&rsquo;an &mdash; Dr. Mustafa Khattab</small>
+    </div>
+  </div>
+</div>
+
+<script>
+const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScrCrdnuubUXxHL7W3CcpKk9qs22luTx7AeJR6q2fdNmV1Wzg/formResponse";
+
+const ayahs = {
+  "1":  { text: "\u201cIf you are grateful, I will certainly give you more.\u201d", ref: "Surah Ibrahim 14:7" },
+  "2":  { text: "\u201cDo not lose hope in Allah\u2019s mercy. Allah forgives all sins. He is truly the All-Forgiving, Most Merciful.\u201d", ref: "Surah Az-Zumar 39:53" },
+  "3":  { text: "\u201cNeither their meat nor blood reaches Allah. Rather, it is your piety that reaches Him.\u201d", ref: "Surah Al-Hajj 22:37" },
+  "4":  { text: "\u201cRemember Me; I will remember you.\u201d", ref: "Surah Al-Baqarah 2:152" },
+  "5":  { text: "\u201cWhoever puts their trust in Allah, He will be sufficient for them.\u201d", ref: "Surah At-Talaq 65:3" },
+  "6":  { text: "\u201cIndeed, the patient will be given their reward without limit.\u201d", ref: "Surah Az-Zumar 39:10" },
+  "7":  { text: "\u201cHold firmly together to the rope of Allah and do not be divided.\u201d", ref: "Surah Aal-Imran 3:103" },
+  "8":  { text: "\u201cThey were commanded only to worship Allah alone, with sincere devotion to Him.\u201d", ref: "Surah Al-Bayyinah 98:5" },
+  "9":  { text: "\u201cI respond to the prayer of the supplicant when they call upon Me.\u201d", ref: "Surah Al-Baqarah 2:186" },
+  "10": { text: "\u201cWhen they both submitted and he laid his son face down \u2014 We called out: O Ibrahim, you have fulfilled the vision.\u201d", ref: "Surah As-Saffat 37:103" },
+};
+
+function updateAyah(val) {
+  const preview = document.getElementById("ayah-preview");
+  if (ayahs[val]) {
+    document.getElementById("ayah-text").textContent = ayahs[val].text;
+    document.getElementById("ayah-ref").textContent = ayahs[val].ref;
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+  }
+}
+
+function updateCount(el) {
+  document.getElementById("count").textContent = el.value.length;
+}
+
+document.getElementById("reflection-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById("submit-btn");
+  btn.disabled = true;
+  btn.textContent = "Sending\u2026";
+
+  const formData = new FormData(this);
+
+  try {
+    // Google Forms requires no-cors fetch — submission goes through, response is opaque
+    await fetch(GOOGLE_FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData,
+    });
+
+    // no-cors always "succeeds" from fetch perspective — show success
+    document.getElementById("reflection-form").style.display = "none";
+    document.getElementById("success-msg").style.display = "block";
+
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "Share My Reflection";
+    alert("Something went wrong. Please try again.");
+  }
+});
+</script>
+</body>
+</html>
